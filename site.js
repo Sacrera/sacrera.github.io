@@ -1,6 +1,40 @@
-/* sacrera.com — the live Seed of Life in the hero, and the bells of one eyes-closed round. */
+/* sacrera.com — the living lake behind the page, the logo drawn by the visitor in the hero, and the bells of one eyes-closed round. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* the lake: the film starts once the page has loaded, plays only while the hero or the closing is on screen, and stays a still
+     picture for people who ask for less motion or less data */
+  (() => {
+    const pan = document.querySelector('.home .lake-pan'), con = navigator.connection || {};
+    if (!pan || reduce) return;
+    if (!CSS.supports('animation-timeline: scroll()')) {
+      let due = 0;
+      const sink = () => { due = 0; const most = document.documentElement.scrollHeight - innerHeight; pan.style.setProperty('--down', most > 0 ? Math.min(1, Math.max(0, scrollY / most)).toFixed(4) : 0); };
+      const ask = () => { if (!due) due = requestAnimationFrame(sink); };
+      addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); sink();
+    }
+    if (con.saveData || /2g/.test(con.effectiveType || '')) return;
+    let film = null;
+    const seen = new Set();
+    const play = () => {
+      if (!film) return;
+      if (seen.size && !document.hidden) { const p = film.play(); if (p) p.catch(() => {}); }
+      else film.pause();
+    };
+    const start = () => {
+      film = document.createElement('video');
+      film.muted = film.defaultMuted = film.loop = film.playsInline = true;
+      ['muted', 'loop', 'playsinline', 'disablepictureinpicture', 'disableremoteplayback'].forEach((a) => film.setAttribute(a, ''));
+      film.tabIndex = -1;
+      film.addEventListener('playing', () => film.classList.add('on'), { once: true });
+      film.src = matchMedia('(min-width:821px)').matches ? 'video/lake-wide.mp4' : 'video/lake.mp4';
+      pan.append(film);
+      const eye = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); play(); });
+      document.querySelectorAll('.hero, .closing').forEach((e) => eye.observe(e));
+      document.addEventListener('visibilitychange', play);
+    };
+    if (document.readyState === 'complete') start(); else addEventListener('load', start);
+  })();
 
   /* bells: 432 Hz, struck, synthesized in the page */
   let ctx;

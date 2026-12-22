@@ -6,24 +6,25 @@
 <title>You're confirmed · Sacrera</title>
 <meta name="description" content="Your email is confirmed and your Sacrera Paper Set is on its way.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a0e1a">
+<meta name="theme-color" content="#eaf2e6">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/bona-nova-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <style>
-.done{min-height:calc(100svh - 9rem);display:grid;place-items:center;padding:3rem 0 4rem;text-align:center}
+.done{min-height:calc(100svh - 65px);display:grid;place-items:center;padding:3rem 0 4rem;text-align:center}
 .done .box{width:min(34rem,100% - 2.5rem)}
-.done svg.seed{width:132px;height:132px;margin:0 auto 1.6rem;display:block}
+.done img.seed{width:132px;height:132px;margin:0 auto 1.6rem;display:block}
 .done h1{font-size:clamp(2.25rem,1.6rem + 2.5vw,3.25rem)}
 .done p{margin:1rem auto 0;color:var(--muted);max-width:34ch}
 .done .acts{margin-top:2rem;display:flex;flex-direction:column;align-items:center;gap:1rem}
 .done .small{font-size:var(--fs-s)}
-.done p.kick{color:var(--gold);margin:0 0 .6rem}
+.done p.kick{color:var(--gold);margin:0 auto .6rem}
 </style>
 <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body>
+<div class="lake" aria-hidden="true"><div class="lake-pan"><picture><source media="(min-width:821px)" srcset="img/lake-wide.webp" width="1920" height="3413"><img src="img/lake.webp" alt="" width="1080" height="1920" fetchpriority="high"></picture></div></div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Sacrera</a>
@@ -32,12 +33,7 @@
 
 <main class="done">
   <div class="box">
-    <svg class="seed" viewBox="-60 -60 120 120" aria-hidden="true" fill="none" stroke="#e2b96c" stroke-width="1.2">
-      <circle r="18"/><circle cy="-18" r="18"/><circle cy="18" r="18"/>
-      <circle cx="15.59" cy="-9" r="18"/><circle cx="15.59" cy="9" r="18"/>
-      <circle cx="-15.59" cy="-9" r="18"/><circle cx="-15.59" cy="9" r="18"/>
-      <circle r="36" stroke="#9aa0bb" stroke-width=".8"/>
-    </svg>
+    <img class="seed" src="img/logo-full.svg" alt="" width="132" height="132">
     <p class="kick">Email confirmed</p>
     <h1>Your Paper Set is on its way</h1>
     <p>It’s in your inbox in a minute or two. Can’t wait? It’s right here too.</p>
